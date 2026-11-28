@@ -7,7 +7,7 @@ from discord.ext import commands
 import config
 import state
 import guild_config
-from utils import isBlocked, temperature_monitor
+from utils import isBlocked
 
 
 

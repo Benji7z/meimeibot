@@ -6,7 +6,7 @@ import asyncio
 from google import genai
 from google.genai import errors, types
 
-from config import GEMINI_API_KEY_PATH
+#from config import GEMINI_API_KEY_PATH ==OUTDATED==
 
 
 import os
