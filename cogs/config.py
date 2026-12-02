@@ -21,6 +21,8 @@ class Config(commands.Cog):
             "`m!config mutedrole @Role [@Role ...]` - roles that cannot talk outside of ticket channels\n"
             "`m!config memberrole @Role [@Role ...]` - default member role (WILL NOT BE ADDED ON JOIN)\n"
             "`m!config airole @Role [@Role ...]` - rooles allowed to use the ai command\n"
+            "`m!config exemptrole @Role [@Role ...]` - roles which cannot interact with meimeibot\n"
+            "`m!config debaterrole @Role [@Role ...] - roles which can access the debate channel\n"
             "`m!config show` - view the current configuration"
         )
 
@@ -102,12 +104,48 @@ class Config(commands.Cog):
     async def airole(self, ctx, *roles: discord.Role):
         if not roles:
             return await ctx.reply(
-                "Mention at least one role, e.g. `m!config AiRole @AiRole"
+                "Mention at least one role, e.g. `m!config airole @airole"
             )
         guild_config.set_ai_role(ctx.guild.id, [role.id for role in roles])
         
         mentions = ", ".join(role.mention for role in roles)
         await ctx.reply(f"AI role(s) set to: {mentions}")
+        
+    @config_.command(name="exemptrole")
+    @commands.guild_only()
+    @commands.has_permissions(administrator=True)
+    async def exemptrole(self, ctx, *roles: discord.Role):
+        if not roles:
+            return await ctx.reply(
+                "Mention at least one role, e.g. `m!config exemptrole @exemptrole"
+            )
+
+        guild_config.set_exempt_role(ctx.guild.id, [role.id for role in roles])
+        
+        mentions = ", ".join(role.mention for role in roles)
+        await ctx.reply(f"Exempt role(s) set to: {mentions}")
+        
+    @config_.command(name="debaterrole")
+    @commands.guild_only()
+    @commands.has_permissions(administrator=True)
+    async def debaterrole(self, ctx, *roles: discord.Role):
+        if not roles:
+            return await ctx.reply(
+                "Mention at least one role, e.g. `m!config debaterrole @debaterrole"
+            )
+
+        guild_config.set_debater_role(ctx.guild.id, [role.id for role in roles])
+        
+        mentions = ", ".join(role.mention for role in roles)
+        await ctx.reply(f"Debater role(s) set to: {mentions}")
+
+    @config_.command(name="debatechannel")
+    @commands.guild_only()
+    @commands.has_permissions(administrator=True)
+    async def debatechannel(self, ctx, channel: discord.TextChannel):
+        guild_config.set_debate_channel(ctx.guild_id, channel.id)
+        await ctx.reply(f"Formal debates will now occur in {channel.mention}")
+        
 
     @config_.command(name="show")
     @commands.guild_only()
@@ -134,9 +172,17 @@ class Config(commands.Cog):
             value=f"<#{cfg['log_channel']}>" if cfg["log_channel"] else "*not set*",
             inline=False
         )
+        embed.add_field(
+            name="Debate Channel",
+            value=f"<#{cfg["debate_channel"]}>" if cfg["debate_channel"] else "*not set*",
+            inline=False
+        )
+        
         embed.add_field(name="Muted role(s)", value=role_list(cfg["muted_role"]), inline=False)
         embed.add_field(name="Member role(s)", value=role_list(cfg["member_role"]), inline=False)
         embed.add_field(name="AI role(s)", value=role_list(cfg["ai_role"]), inline=False)
+        embed.add_field(name="Exempt role(s)", value=role_ist(cfg["exempt_role"]), inline=False)
+        embed.add_field(name="Debater role(s)", value=role_list(cfg["debater_role"]), inline=False)
 
         await ctx.send(embed=embed)
 
