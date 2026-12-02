@@ -5,8 +5,11 @@ import time
 import yt_dlp
 
 
+import guild_config
+
 def isBlocked(author):
-    return any(role.name == EXEMPT_ROLE for role in author.roles)
+    exempt_ids = set(guild_config.get_guild_config(author.guild.id)["exempt_role"])
+    return any(role.id in exempt_ids for role in author.roles)
 
 
 async def get_video_title(url):
