@@ -5,7 +5,6 @@ from discord.ext import commands
 import discord
 from datetime import datetime, timezone
 
-from config import BENJI_ID, HERETIC_ROLE
 from utils import get_video_title
 from checks import has_staff_role
 
