@@ -23,40 +23,68 @@ class Core(commands.Cog):
 
     @commands.Cog.listener()
     async def on_command_error(self, ctx, error):
-
-        if isBlocked(ctx.author):
+        if isinstance(error, commands.CommandNotFound):
             return
 
-        if isinstance(error, commands.CommandNotFound):
-            await ctx.reply("I don't know that command.")
+        if isinstance(error, commands.CommandOnCooldown):
+            await ctx.reply(
+                f"You're currently on cooldown. "
+                f"Try again after {error.retry_after:.1f}s."
+            )
             return
 
         if isinstance(error, commands.MissingPermissions):
             await ctx.reply(
-                "You don't have the required permissions to run the command."
+                "You don't have the required permissions."
             )
             return
 
         if isinstance(error, commands.MissingAnyRole):
-            return await ctx.reply("You're missing the required role(s) to use this command.")
-
-        if isinstance(error, commands.CheckFailure):
-            return
-        
-        if isinstance(error, commands.MissingRequiredArgument):
-            return await ctx.reply("You're missing a required argument.")
-        
-
-        if isinstance(error, commands.BadArgument):
-            return await ctx.reply(f"Bad argument: {error}")
-
-        if isinstance(error, commands.CommandOnCooldown):
             await ctx.reply(
-                f"You're currently on cooldown try again after {error.retry_after:.1f}s."
+                "You're missing the required role(s)."
             )
             return
 
-        raise error
+        if isinstance(error, commands.MissingRequiredArgument):
+            await ctx.reply("You're missing a required argument.")
+            return
+
+        if isinstance(error, commands.BadArgument):
+            await ctx.reply(f"Bad argument: {error}")
+            return
+
+        if isinstance(error, commands.CheckFailure):
+            print(
+                f"[CHECK FAILURE] {ctx.command} | "
+                f"{ctx.author} ({ctx.author.id}) | "
+                f"Guild: {ctx.guild}"
+            )
+            return
+
+        original = getattr(error, "original", error)
+
+        print(
+            f"\n{'=' * 60}\n"
+            f"[COMMAND ERROR]\n"
+            f"Command: {ctx.command}\n"
+            f"Author: {ctx.author} ({ctx.author.id})\n"
+            f"Guild: {ctx.guild}\n"
+            f"Message: {ctx.message.content}\n"
+            f"Error: {type(original).__name__}: {original}\n"
+            f"{'=' * 60}"
+        )
+
+        import traceback
+        traceback.print_exception(
+            type(original),
+            original,
+            original.__traceback__
+        )
+
+        try:
+            await ctx.reply("An unexpected error occurred.")
+        except discord.HTTPException:
+            pass
 
     # ---------------- Events ----------------
 
