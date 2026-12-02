@@ -21,70 +21,49 @@ class Core(commands.Cog):
 
     # ---------------- Error handling ----------------
 
+
     @commands.Cog.listener()
     async def on_command_error(self, ctx, error):
-        if isinstance(error, commands.CommandNotFound):
-            return
-
-        if isinstance(error, commands.CommandOnCooldown):
-            await ctx.reply(
-                f"You're currently on cooldown. "
-                f"Try again after {error.retry_after:.1f}s."
-            )
-            return
-
-        if isinstance(error, commands.MissingPermissions):
-            await ctx.reply(
-                "You don't have the required permissions."
-            )
-            return
-
-        if isinstance(error, commands.MissingAnyRole):
-            await ctx.reply(
-                "You're missing the required role(s)."
-            )
-            return
-
-        if isinstance(error, commands.MissingRequiredArgument):
-            await ctx.reply("You're missing a required argument.")
-            return
-
-        if isinstance(error, commands.BadArgument):
-            await ctx.reply(f"Bad argument: {error}")
-            return
-
-        if isinstance(error, commands.CheckFailure):
-            print(
-                f"[CHECK FAILURE] {ctx.command} | "
-                f"{ctx.author} ({ctx.author.id}) | "
-                f"Guild: {ctx.guild}"
-            )
-            return
+        import traceback
 
         original = getattr(error, "original", error)
 
+        if isinstance(error, commands.CommandNotFound):
+            return
+
+        # Log EVERY command error before handling it
         print(
-            f"\n{'=' * 60}\n"
-            f"[COMMAND ERROR]\n"
+            f"\n[COMMAND ERROR] {type(original).__name__}: {original}\n"
             f"Command: {ctx.command}\n"
             f"Author: {ctx.author} ({ctx.author.id})\n"
             f"Guild: {ctx.guild}\n"
-            f"Message: {ctx.message.content}\n"
-            f"Error: {type(original).__name__}: {original}\n"
-            f"{'=' * 60}"
+            f"Message: {ctx.message.content}\n",
+            flush=True
         )
 
-        import traceback
         traceback.print_exception(
             type(original),
             original,
             original.__traceback__
         )
 
-        try:
+        if isinstance(error, commands.CommandOnCooldown):
+            await ctx.reply(
+                f"Cooldown! Try again in {error.retry_after:.1f}s."
+            )
+        elif isinstance(error, commands.MissingPermissions):
+            await ctx.reply("You don't have the required permissions.")
+        elif isinstance(error, commands.MissingAnyRole):
+            await ctx.reply("You're missing the required role(s).")
+        elif isinstance(error, commands.MissingRequiredArgument):
+            await ctx.reply("You're missing a required argument.")
+        elif isinstance(error, commands.BadArgument):
+            await ctx.reply(f"Invalid argument: {error}")
+        elif isinstance(error, commands.CheckFailure):
+            await ctx.reply("You aren't allowed to use this command.")
+        else:
             await ctx.reply("An unexpected error occurred.")
-        except discord.HTTPException:
-            pass
+
 
     # ---------------- Events ----------------
 
