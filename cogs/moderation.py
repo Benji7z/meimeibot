@@ -4,7 +4,6 @@ from discord.ext import commands
 import asyncio
 import re
 
-from config import EXEMPT_ROLE, DEBATER_ROLE
 from checks import has_staff_role
 import guild_config
 
