@@ -100,6 +100,8 @@ class Core(commands.Cog):
 
     @commands.Cog.listener()
     async def on_member_join(self, member):
+        if not all((state.general_chat, state.roles_channel, state.rules_channel)):
+            return
         await state.general_chat.send(
             f"Welcome {member.mention}! "
             f"You can get additional roles in {state.roles_channel.mention} "
@@ -114,11 +116,6 @@ class Core(commands.Cog):
 
         if isBlocked(message.author):
             return
-
-        if any(user.id == config.DEPRECATED_XIAM_ID for user in message.mentions):
-            await message.reply(
-                f"This account is deprecated. Use {state.xiam.mention}"
-            )
             
         if message.content.startswith(("M!", "/M!", "/m!", "/m", "/M")):
             await message.reply("`m!` is the correct prefix.")
@@ -132,32 +129,31 @@ class Core(commands.Cog):
         
     @commands.Cog.listener()
     async def on_ready(self):
-        state.guild = self.bot.get_guild(config.GUILD_ID)
+        guild_id = getattr(config, "GUILD_ID", None)
+        state.guild = self.bot.get_guild(guild_id) if guild_id else None
 
-        if state.guild is None:
-            print("Guild not found.")
-            return
+        state.general_chat = None
+        state.roles_channel = None
+        state.rules_channel = None
+        state.xiam = None
 
-        state.general_chat = self.bot.get_channel(config.GENERAL_CHAT_ID)
-        state.roles_channel = self.bot.get_channel(config.ROLES_CHANNEL_ID)
-        state.rules_channel = self.bot.get_channel(config.RULES_CHANNEL_ID)
+        if state.guild is not None:
+            general_chat_id = getattr(config, "GENERAL_CHAT_ID", None)
+            roles_channel_id = getattr(config, "ROLES_CHANNEL_ID", None)
+            rules_channel_id = getattr(config, "RULES_CHANNEL_ID", None)
+            xiam_id = getattr(config, "XIAM_ID", None)
 
-        guild_config.seed_defaults()
+            state.general_chat = self.bot.get_channel(general_chat_id) if general_chat_id else None
+            state.roles_channel = self.bot.get_channel(roles_channel_id) if roles_channel_id else None
+            state.rules_channel = self.bot.get_channel(rules_channel_id) if rules_channel_id else None
 
-        try:
-            state.xiam = await self.bot.fetch_user(config.XIAM_ID)
-        except discord.NotFound:
-            state.xiam = None
+            if xiam_id:
+                try:
+                    state.xiam = await self.bot.fetch_user(xiam_id)
+                except discord.NotFound:
+                    pass
 
-        print(f"Logged in as {self.bot.user}")
-
-        if not state.thread_started:
-            threading.Thread(
-                target=temperature_monitor,
-                daemon=True
-            ).start()
-
-            state.thread_started = True
+        print(f"Logged in as {self.bot.user}", flush=True)
 
 
 async def setup(bot):

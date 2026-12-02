@@ -5,7 +5,7 @@ import time
 
 import yt_dlp
 import guild_config
-
+import guild_config
 
 def isBlocked(author):
     if author.guild is None:
