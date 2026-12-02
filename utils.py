@@ -4,8 +4,6 @@ import time
 
 import yt_dlp
 
-from config import EXEMPT_ROLE
-
 
 def isBlocked(author):
     return any(role.name == EXEMPT_ROLE for role in author.roles)
