@@ -181,7 +181,7 @@ class Config(commands.Cog):
         embed.add_field(name="Muted role(s)", value=role_list(cfg["muted_role"]), inline=False)
         embed.add_field(name="Member role(s)", value=role_list(cfg["member_role"]), inline=False)
         embed.add_field(name="AI role(s)", value=role_list(cfg["ai_role"]), inline=False)
-        embed.add_field(name="Exempt role(s)", value=role_ist(cfg["exempt_role"]), inline=False)
+        embed.add_field(name="Exempt role(s)", value=role_list(cfg["exempt_role"]), inline=False)
         embed.add_field(name="Debater role(s)", value=role_list(cfg["debater_role"]), inline=False)
 
         await ctx.send(embed=embed)
