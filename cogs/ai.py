@@ -35,7 +35,7 @@ class AI(commands.Cog):
         client = genai.Client(api_key=GEMINI_API_KEY)
 
         with open(
-            "/home/benjisrpi/Documents/FoC/src/meimeibot/data/AI_Instructions.txt",
+            "/home/hosting/servers/meimeibot/data",
             "r",
             encoding="utf-8",
         ) as f:
