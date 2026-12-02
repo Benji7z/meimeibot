@@ -101,43 +101,6 @@ class Admin(commands.Cog):
             return await ctx.reply("No member is provided.")
         await member.edit(nick=f"[Heretic] {member.nick or member.name}")
         await member.add_roles(role)
-        
-
-
-    @commands.command()
-    @commands.guild_only()
-    @has_staff_role()
-    async def status(self, ctx, status: str):
-        await ctx.message.delete()
-        status = status.lower()
-
-        if status == "online":
-            ping="<@&1565369150602354770>"
-            color = discord.Color.green()
-            description = (
-                f"🕒 <t:{int(datetime.now(timezone.utc).timestamp())}:F>\n\n"
-                "✅ **Server is Online**\n"
-                "The Minecraft server is online."
-            )
-        elif status == "offline":
-            ping="No ping cause"
-            color = discord.Color.red()
-            description = (
-                f"🕒 <t:{int(datetime.now(timezone.utc).timestamp())}:F>\n\n"
-                "❌ **Server is Offline**\n"
-                "The Minecraft server is currently offline."
-            )
-        else:
-            await ctx.send("Usage: `!status <online|offline>`")
-            return
-
-        embed = discord.Embed(
-            title="Server Status",
-            description=description,
-            color=color
-        )
-
-        await ctx.send(ping, embed=embed)
 
 async def setup(bot):
     await bot.add_cog(Admin(bot))
