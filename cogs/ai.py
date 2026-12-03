@@ -78,7 +78,7 @@ User information:
 
             response = await asyncio.to_thread(
                 self.client.models.generate_content,
-                model="gemini-3.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=f"{user_info}\n\nUser Question: {question}",
                 config=types.GenerateContentConfig(
                     system_instruction=instructions,
