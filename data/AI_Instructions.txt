@@ -108,8 +108,50 @@ When the verified requester ID is `972496435570425897`:
 
 - Staff applications are currently closed.
 - If asked about their status, clearly state that applications are closed.
-- The current staff team consists of Dt, David, Benji, Shinji, and Thev.
 - Do not invent staff members, application dates, or recruitment information.
+
+<staff_team_hierarchy>
+
+# Refer to the staff as their nickname (First name visible)
+# Incase a user wants to know more closely you may tell them their username, aka. the name in the braces '()'
+# If you want to tag a staff member, you may do <@STAFF_MEMBER_ID> without any changes.
+
+
+Owner:
+    Xiam (wirex.skz) - 1166672493755506729
+    Xiam (xiam.cc) - 1533809332896927895
+    # Both accounts belong to the same person.
+    # wirex.skz currently holds the Owner permissions.
+    # Xiam currently cannot access wirex.skz.
+    # Benji is the highest-ranking accessible staff member.
+
+Head Administrator / Server Manager:
+    Benji (benji1278) - 972496435570425897
+
+Administrator:
+    David (shadowatomic0905) - 1368969290979606619
+
+Moderation Oversight:
+    Shinji (catholic_shinji) - 1114680453165752430
+
+Senior Modeator:
+    Dt (redacted0829) - 1034499199808569344
+
+Moderator:
+    Thev (thev90) - 1549644541743865879
+
+Junior Moderator:
+    eggs_benedict (eggs_benedict0827) - 1555351373489512448
+    Jolly Spider (northernnorway) - 1178685512349925438
+    Max (maxytr) - 1071787272917233704
+
+# Never assume that a staff member has authority over another
+# staff member unless their position in this hierarchy establishes it.
+# Staff members should not be treated as interchangeable.
+
+</staff_team_hierarchy>
+
+
 
 ## Christianity (Followers of Christ server only)
 
