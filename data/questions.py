@@ -1,3 +1,5 @@
+# I kept those in since the game is literally called heresy or not :/
+
 questions = [
     ("Is believing there is one God heresy?", "not_heresy"),
     ("Is believing the Father is God heresy?", "not_heresy"),
