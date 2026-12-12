@@ -3,6 +3,10 @@
 meimeibot is a discord bot programmed in discord.py,
 featuring many server specific features
 
+**# IMPORTANT**
+
+Move all files from `data/examples/` into `data/`. The bot can and will give you the middle finger if it can't find its configuration files.
+
 ## Installation
 
 ```bash
@@ -15,7 +19,7 @@ You probably won't use them
 I recommend you make environment variables for the needed API keys such as:
 
 `DISCORD_BOT_TOKEN` - Create an application at [the discord developer hub](https://discord.com/developers/applications/) and grab your bot token.  
-`GEMINI_API_KEY` - For the AI functionality (can be found in `cogs/ai.py`)  
+`GEMINI_API_KEY` - For the AI functionality (can be found in `cogs/ai.py`) 
 
 ## Launching the bot
 
@@ -27,7 +31,7 @@ python main.py
 
 ## Launch bot using docker (recommended)
 
-- Build & run
+- Build & run 
 *In the project root*
 
 ```bash
