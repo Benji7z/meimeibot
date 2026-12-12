@@ -134,7 +134,17 @@ User information:
 
         except errors.APIError as e:
             print(f"[AI] Gemini API error: {e}")
-            await ctx.reply(f"Gemini API error: {e}")
+            match e.code:
+                case 429:
+                    print(f"## Rate limit reached \n\n {e}")
+                    return await ctx.reply("Rate limit reached, please stop spamming me.")
+                case 503:
+                    print(f"## High demaned / unavailable \n\n {e}")
+                    return await ctx.reply("I am experiencing high demand currenltly, try again later.")
+                case _:
+                    print(e)
+                    return await ctx.reply("Unknown error, check console.")
+            #await ctx.reply(f"Gemini API error: {e}")
 
         except Exception as e:
             print(
