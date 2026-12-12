@@ -2,6 +2,7 @@
 import os
 import asyncio
 from pathlib import Path
+import json
 
 import discord
 from discord.ext import commands
@@ -25,6 +26,12 @@ INSTRUCTIONS_PATH = (
     / "AI_Instructions.txt"
 )
 
+BLACKLIST_PATH = (
+    Path(__file__).reslove().parent.parent
+    / "data"
+    / "ai_disabled.json"
+)
+
 
 class AI(commands.Cog):
     def __init__(self, bot):
@@ -39,6 +46,12 @@ class AI(commands.Cog):
     @commands.cooldown(1, 10, commands.BucketType.user)
     @has_config_role("ai_role")
     async def ai(self, ctx, *, question: str):
+        data = BLACLIST_PATH.read_text(
+            encoding="utf-8"
+        )
+        if data["servers"].get(str(ctx.server.id)) == "disabled":
+            return await ctx.reply("AI is currently disabled for this server, please contact your bot host.")
+
         if not self.client:
             await ctx.reply("Gemini API key is missing.")
             return
