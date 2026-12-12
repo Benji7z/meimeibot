@@ -46,9 +46,7 @@ class AI(commands.Cog):
     @commands.cooldown(1, 10, commands.BucketType.user)
     @has_config_role("ai_role")
     async def ai(self, ctx, *, question: str):
-        data = BLACLIST_PATH.read_text(
-            encoding="utf-8"
-        )
+        data = json.loads(BLACKLIST_PATH.read_text(encoding="utf-8"))
         if data["servers"].get(str(ctx.guild.id)) == "disabled":
             return await ctx.reply("AI is currently disabled for this server, please contact your bot host.")
 
