@@ -27,7 +27,7 @@ INSTRUCTIONS_PATH = (
 )
 
 BLACKLIST_PATH = (
-    Path(__file__).reslove().parent.parent
+    Path(__file__).resolve().parent.parent
     / "data"
     / "ai_disabled.json"
 )
