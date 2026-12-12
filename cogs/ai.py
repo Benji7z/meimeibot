@@ -49,7 +49,7 @@ class AI(commands.Cog):
         data = BLACLIST_PATH.read_text(
             encoding="utf-8"
         )
-        if data["servers"].get(str(ctx.server.id)) == "disabled":
+        if data["servers"].get(str(ctx.guild.id)) == "disabled":
             return await ctx.reply("AI is currently disabled for this server, please contact your bot host.")
 
         if not self.client:
