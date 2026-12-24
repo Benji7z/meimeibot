@@ -22,9 +22,10 @@ class Config(commands.Cog):
             "`m!config mutedrole @Role [@Role ...]` - muted roles\n"
             "`m!config memberrole @Role [@Role ...]` - default member roles\n"
             "`m!config airole @Role [@Role ...]` - roles allowed to use AI\n"
-            "`m!config exemptrole @Role [@Role ...]` - roles exempt from bot restrictions\n"
+            "`m!config exemptrole @Role [@Role ...]` - roles ignroed by meimeibot\n"
             "`m!config debaterrole @Role [@Role ...]` - roles allowed to debate\n"
             "`m!config debatechannel #channel` - formal debate channel\n"
+            "`m!config hereticrole @Role [@Role ...]` - role for heretics\n"
             "`m!config show` - display current configuration"
         )
 
@@ -163,6 +164,23 @@ class Config(commands.Cog):
         await ctx.reply(
             f"Formal debates will now occur in {channel.mention}"
         )
+
+    @config_.command(name="hereticrole")
+    async def hereticrole(self, ctx, *roles: discord.Role):
+        if not roles:
+            return await ctx.reply(
+                "Mention at least one role: `m!config hereticrole @Heretic"
+            )
+
+            guild_config.set_heretic_role(
+                ctx.guild.id, [role.id for role in roles]
+            )
+
+            await ctx.reply(
+                "Debater roles updated: "
+                + ", ".join(role.mention for role in roles)
+            )
+
 
     @config_.command(name="show")
     async def show(self, ctx):

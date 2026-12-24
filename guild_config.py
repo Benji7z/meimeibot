@@ -20,6 +20,7 @@ _DEFAULTS = {
     "exempt_role": [],
     "debater_role": [],
     "debate_channel": None,
+    "heretic_role": [],
 }
 
 
@@ -107,3 +108,6 @@ def set_exempt_role(guild_id, role_ids):
 
 def set_debater_role(guild_id, role_ids):
     _update(guild_id, debater_role=list(role_ids))
+
+def set_heretic_role(guild_id, role_ids):
+    _update(guild_id, heretic_role=list(role_ids))

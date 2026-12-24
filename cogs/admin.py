@@ -95,7 +95,6 @@ class Admin(commands.Cog):
     @commands.guild_only()
     @has_staff_role()
     async def heresify(self, ctx, member: discord.Member = None):
-        role = discord.utils.get(ctx.guild.roles, name=HERETIC_ROLE)
         if not member:
             return await ctx.reply("No member is provided.")
         await member.edit(nick=f"[Heretic] {member.nick or member.name}")
